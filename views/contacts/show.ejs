@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<div class="flex items-start gap-6">
+  <img src="<%= contact.gravatar %>" class="w-24 h-24 rounded-full border" />
+  <div class="space-y-1">
+    <h1 class="text-2xl font-bold"><%= contact.name %></h1>
+    <p class="text-gray-700"><%= contact.email %></p>
+    <% if (contact.phone) { %>
+      <p class="text-gray-700">Tel: <%= contact.phone %></p>
+    <% } %>
+    <% if (contact.company) { %>
+      <p class="text-gray-700">Empresa: <%= contact.company %></p>
+    <% } %>
+    <% if (contact.notes) { %>
+      <p class="text-gray-700 whitespace-pre-line"><%= contact.notes %></p>
+    <% } %>
+    <p class="text-xs text-gray-500">Creado: <%= new Date(contact.createdAt).toLocaleString('es-ES') %></p>
+    <div class="pt-4 flex gap-3">
+      <a class="text-blue-600 hover:underline" href="/contacts/<%= contact._id %>/edit">Editar</a>
+      <a class="text-gray-700 hover:underline" href="/">Volver</a>
+      <form action="/contacts/<%= contact._id %>?_method=DELETE" method="POST" onsubmit="return confirm('¿Eliminar contacto?')">
+        <button class="text-red-600 hover:underline" type="submit">Eliminar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+
